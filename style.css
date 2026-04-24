@@ -1,0 +1,145 @@
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background: radial-gradient(circle at top, #1e1e2f 0%, #0b0b10 100%);
+    color: white; text-align: center;
+    margin: 0; padding: 20px; min-height: 100vh;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 10px; letter-spacing: 2px; }
+.glow-text {
+    color: #00f3ff;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5);
+}
+
+.controls {
+    background: rgba(255, 255, 255, 0.05); padding: 12px 25px;
+    border-radius: 50px; display: inline-flex; align-items: center; gap: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px);
+}
+
+#input-tiempo {
+    width: 60px; font-size: 1.2rem; padding: 5px; border-radius: 8px; 
+    border: 2px solid #444; background: #111; color: #00f3ff;
+    text-align: center; font-weight: bold;
+}
+
+button {
+    font-size: 1.1rem; padding: 12px 25px; border: none;
+    border-radius: 50px; cursor: pointer; font-weight: 800;
+    text-transform: uppercase; transition: all 0.3s ease;
+}
+
+#btn-spin { 
+    background: linear-gradient(45deg, #ff007a, #7a00ff); color: white; 
+    box-shadow: 0 0 15px rgba(255, 0, 122, 0.5);
+}
+#btn-spin:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 0, 122, 0.8); }
+#btn-spin:disabled { background: #444; box-shadow: none; transform: none; opacity: 0.5; cursor: not-allowed; }
+
+/* SELECTOR DE MODOS */
+.mode-selector {
+    display: flex; gap: 5px; background: rgba(0,0,0,0.5);
+    padding: 6px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2);
+}
+.mode-selector input[type="radio"] { display: none; }
+.mode-btn {
+    padding: 8px 15px; border-radius: 25px; cursor: pointer;
+    color: #aaa; font-weight: 600; font-size: 0.9rem; transition: all 0.3s;
+}
+.mode-selector input[value="juego"]:checked + .mode-btn { background: #ff007a; color: white; box-shadow: 0 0 15px rgba(255,0,122,0.6); }
+.mode-selector input[value="vista"]:checked + .mode-btn { background: #00f3ff; color: black; box-shadow: 0 0 15px rgba(0,243,255,0.6); }
+.mode-selector input[value="config"]:checked + .mode-btn { background: #00ff88; color: black; box-shadow: 0 0 15px rgba(0,255,136,0.6); }
+
+/* TABLA PERIÓDICA */
+.periodic-table {
+    display: grid; grid-template-columns: 85px repeat(18, 1fr);
+    gap: 6px; max-width: 1400px; margin: 25px auto;
+}
+.table-legend {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: rgba(255, 0, 122, 0.1); border: 1px solid rgba(255, 0, 122, 0.4);
+    border-radius: 8px; padding: 5px; font-size: 0.8rem; font-weight: bold;
+    color: #ff007a; text-shadow: 0 0 8px rgba(255, 0, 122, 0.6); line-height: 1.4;
+}
+.header-label {
+    display: flex; justify-content: center; align-items: center;
+    color: #00f3ff; font-weight: 800; font-size: 1.1rem; text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+}
+.element {
+    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
+    height: 60px; display: flex; justify-content: center; align-items: center;
+    position: relative; border-radius: 8px; transition: all 0.2s;
+}
+.atomic-number { font-size: 1rem; color: #888; font-weight: 600; }
+
+.not-askable {
+    background: repeating-linear-gradient(45deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2) 5px, rgba(255,255,255,0.02) 5px, rgba(255,255,255,0.02) 10px) !important;
+    border-color: transparent; opacity: 0.3;
+}
+
+.element.highlight {
+    background-color: #00f3ff !important; transform: scale(1.3); z-index: 10;
+    border: 2px solid #fff; box-shadow: 0 0 25px #00f3ff, inset 0 0 10px rgba(255,255,255,0.5); opacity: 1 !important;
+}
+
+/* COMPORTAMIENTOS POR MODO */
+body.mode-vista .not-askable { background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(255, 255, 255, 0.1); opacity: 1; }
+body.mode-vista .element, body.mode-config .element { cursor: pointer; }
+body.mode-vista .element:hover { background: rgba(0, 243, 255, 0.2) !important; border-color: #00f3ff !important; transform: scale(1.1); z-index: 5; }
+body.mode-config .element:hover { border-color: #00ff88 !important; box-shadow: 0 0 15px rgba(0,255,136,0.4); transform: scale(1.1); z-index: 5;}
+
+/* MODAL Y TRÍPTICO */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 100; }
+.hidden { display: none !important; }
+.modal-content { background: rgba(20, 20, 30, 0.98); padding: 30px; border-radius: 30px; border: 2px solid rgba(0, 243, 255, 0.3); width: 95%; max-width: 1150px; text-align: center; }
+.zoom-layout { display: flex; flex-direction: row; gap: 30px; justify-content: center; align-items: center; margin: 20px 0; }
+
+.big-element-box {
+    background: linear-gradient(135deg, #1e1e2f 0%, #151520 100%); 
+    border: 5px solid #00f3ff; width: 300px; height: 320px; border-radius: 20px;
+    display: flex; flex-direction: column; justify-content: space-around; align-items: center;
+    padding: 20px; position: relative; flex-shrink: 0; z-index: 2; /* Para que las imágenes no lo tapen si no hacen zoom */
+}
+#big-atomic { position: absolute; top: 15px; left: 20px; font-size: 2.2rem; color: #666; font-weight: 800;}
+#big-symbol { font-size: 8.5rem; font-weight: 800; color: #00f3ff; text-shadow: 0 0 15px rgba(0,243,255,0.4); line-height: 1; }
+#big-name { font-size: 2rem; font-weight: 800; color: white; text-transform: uppercase; }
+
+.image-box { background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); width: 280px; position: relative;}
+.image-box span { font-size: 0.9rem; color: #00f3ff; display: block; margin-bottom: 10px; font-weight: 600; text-transform: uppercase; }
+
+/* AQUÍ ESTÁ LA MAGIA DEL ZOOM DE LAS IMÁGENES */
+.image-box img { 
+    width: 100%; 
+    height: 280px; 
+    object-fit: contain; 
+    background: #000; 
+    border-radius: 12px; 
+    position: relative;
+    z-index: 1;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    cursor: zoom-in;
+}
+
+.image-box img:hover {
+    transform: scale(1.6); /* Hace la imagen un 60% más grande */
+    z-index: 50; /* La pone por encima de todo el resto del modal */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.9), 0 0 30px rgba(0, 243, 255, 0.6);
+}
+
+.hidden-answer { visibility: hidden; }
+.revealed { visibility: visible !important; color: #00ff88 !important; text-shadow: 0 0 15px rgba(0,255,136,0.6); animation: bounce 0.5s; }
+
+@keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.timer { font-size: 3.5rem; color: #ff0055; margin: 20px 0; font-weight: 800; text-shadow: 0 0 15px rgba(255,0,85,0.4); }
+#btn-reveal { background: linear-gradient(45deg, #00ff88, #00b3ff); color: black; padding: 15px 50px; font-size: 1.5rem; box-shadow: 0 0 20px rgba(0,255,136,0.4); }
+
+/* Móvil */
+@media (max-width: 950px) {
+    .zoom-layout { flex-direction: column; gap: 15px; }
+    .image-box { width: 220px; }
+    .image-box img { height: 180px; }
+    .image-box img:hover { transform: scale(1.3); } /* En móvil no hacemos un zoom tan bestia */
+    .big-element-box { width: 240px; height: 260px; }
+}

@@ -1,0 +1,153 @@
+// config.js - BASE DE DATOS COMPLETA
+
+const TIEMPO_RESPUESTA = 10;
+
+const elementosData = [
+    // Periodo 1
+    { atomic: 1, symbol: 'H', name: 'Hidrógeno', group: 1, period: 1, preguntable: true },
+    { atomic: 2, symbol: 'He', name: 'Helio', group: 18, period: 1, preguntable: true },
+    
+    // Periodo 2
+    { atomic: 3, symbol: 'Li', name: 'Litio', group: 1, period: 2, preguntable: true },
+    { atomic: 4, symbol: 'Be', name: 'Berilio', group: 2, period: 2, preguntable: true },
+    { atomic: 5, symbol: 'B', name: 'Boro', group: 13, period: 2, preguntable: true },
+    { atomic: 6, symbol: 'C', name: 'Carbono', group: 14, period: 2, preguntable: true },
+    { atomic: 7, symbol: 'N', name: 'Nitrógeno', group: 15, period: 2, preguntable: true },
+    { atomic: 8, symbol: 'O', name: 'Oxígeno', group: 16, period: 2, preguntable: true },
+    { atomic: 9, symbol: 'F', name: 'Flúor', group: 17, period: 2, preguntable: true },
+    { atomic: 10, symbol: 'Ne', name: 'Neón', group: 18, period: 2, preguntable: true },
+    
+    // Periodo 3
+    { atomic: 11, symbol: 'Na', name: 'Sodio', group: 1, period: 3, preguntable: true },
+    { atomic: 12, symbol: 'Mg', name: 'Magnesio', group: 2, period: 3, preguntable: true },
+    { atomic: 13, symbol: 'Al', name: 'Aluminio', group: 13, period: 3, preguntable: true },
+    { atomic: 14, symbol: 'Si', name: 'Silicio', group: 14, period: 3, preguntable: true },
+    { atomic: 15, symbol: 'P', name: 'Fósforo', group: 15, period: 3, preguntable: true },
+    { atomic: 16, symbol: 'S', name: 'Azufre', group: 16, period: 3, preguntable: true },
+    { atomic: 17, symbol: 'Cl', name: 'Cloro', group: 17, period: 3, preguntable: true },
+    { atomic: 18, symbol: 'Ar', name: 'Argón', group: 18, period: 3, preguntable: true },
+    
+    // Periodo 4
+    { atomic: 19, symbol: 'K', name: 'Potasio', group: 1, period: 4, preguntable: true },
+    { atomic: 20, symbol: 'Ca', name: 'Calcio', group: 2, period: 4, preguntable: true },
+    { atomic: 21, symbol: 'Sc', name: 'Escandio', group: 3, period: 4, preguntable: true },
+    { atomic: 22, symbol: 'Ti', name: 'Titanio', group: 4, period: 4, preguntable: true },
+    { atomic: 23, symbol: 'V', name: 'Vanadio', group: 5, period: 4, preguntable: true },
+    { atomic: 24, symbol: 'Cr', name: 'Cromo', group: 6, period: 4, preguntable: true },
+    { atomic: 25, symbol: 'Mn', name: 'Manganeso', group: 7, period: 4, preguntable: true },
+    { atomic: 26, symbol: 'Fe', name: 'Hierro', group: 8, period: 4, preguntable: true },
+    { atomic: 27, symbol: 'Co', name: 'Cobalto', group: 9, period: 4, preguntable: true },
+    { atomic: 28, symbol: 'Ni', name: 'Níquel', group: 10, period: 4, preguntable: true },
+    { atomic: 29, symbol: 'Cu', name: 'Cobre', group: 11, period: 4, preguntable: true },
+    { atomic: 30, symbol: 'Zn', name: 'Zinc', group: 12, period: 4, preguntable: true },
+    { atomic: 31, symbol: 'Ga', name: 'Galio', group: 13, period: 4, preguntable: true },
+    { atomic: 32, symbol: 'Ge', name: 'Germanio', group: 14, period: 4, preguntable: true },
+    { atomic: 33, symbol: 'As', name: 'Arsénico', group: 15, period: 4, preguntable: true },
+    { atomic: 34, symbol: 'Se', name: 'Selenio', group: 16, period: 4, preguntable: true },
+    { atomic: 35, symbol: 'Br', name: 'Bromo', group: 17, period: 4, preguntable: true },
+    { atomic: 36, symbol: 'Kr', name: 'Kriptón', group: 18, period: 4, preguntable: true },
+    
+    // Periodo 5
+    { atomic: 37, symbol: 'Rb', name: 'Rubidio', group: 1, period: 5, preguntable: true },
+    { atomic: 38, symbol: 'Sr', name: 'Estroncio', group: 2, period: 5, preguntable: true },
+    { atomic: 39, symbol: 'Y', name: 'Itrio', group: 3, period: 5, preguntable: true },
+    { atomic: 40, symbol: 'Zr', name: 'Circonio', group: 4, period: 5, preguntable: true },
+    { atomic: 41, symbol: 'Nb', name: 'Niobio', group: 5, period: 5, preguntable: true },
+    { atomic: 42, symbol: 'Mo', name: 'Molibdeno', group: 6, period: 5, preguntable: true },
+    { atomic: 43, symbol: 'Tc', name: 'Tecnecio', group: 7, period: 5, preguntable: true },
+    { atomic: 44, symbol: 'Ru', name: 'Rutenio', group: 8, period: 5, preguntable: true },
+    { atomic: 45, symbol: 'Rh', name: 'Rodio', group: 9, period: 5, preguntable: true },
+    { atomic: 46, symbol: 'Pd', name: 'Paladio', group: 10, period: 5, preguntable: true },
+    { atomic: 47, symbol: 'Ag', name: 'Plata', group: 11, period: 5, preguntable: true },
+    { atomic: 48, symbol: 'Cd', name: 'Cadmio', group: 12, period: 5, preguntable: true },
+    { atomic: 49, symbol: 'In', name: 'Indio', group: 13, period: 5, preguntable: true },
+    { atomic: 50, symbol: 'Sn', name: 'Estaño', group: 14, period: 5, preguntable: true },
+    { atomic: 51, symbol: 'Sb', name: 'Antimonio', group: 15, period: 5, preguntable: true },
+    { atomic: 52, symbol: 'Te', name: 'Telurio', group: 16, period: 5, preguntable: true },
+    { atomic: 53, symbol: 'I', name: 'Yodo', group: 17, period: 5, preguntable: true },
+    { atomic: 54, symbol: 'Xe', name: 'Xenón', group: 18, period: 5, preguntable: true },
+    
+    // Periodo 6
+    { atomic: 55, symbol: 'Cs', name: 'Cesio', group: 1, period: 6, preguntable: true },
+    { atomic: 56, symbol: 'Ba', name: 'Bario', group: 2, period: 6, preguntable: true },
+    { atomic: 57, symbol: 'La', name: 'Lantano', group: 3, period: 6, preguntable: true }, // Referencia Lantánidos
+    { atomic: 72, symbol: 'Hf', name: 'Hafnio', group: 4, period: 6, preguntable: true },
+    { atomic: 73, symbol: 'Ta', name: 'Tántalo', group: 5, period: 6, preguntable: true },
+    { atomic: 74, symbol: 'W', name: 'Wolframio', group: 6, period: 6, preguntable: true },
+    { atomic: 75, symbol: 'Re', name: 'Renio', group: 7, period: 6, preguntable: true },
+    { atomic: 76, symbol: 'Os', name: 'Osmio', group: 8, period: 6, preguntable: true },
+    { atomic: 77, symbol: 'Ir', name: 'Iridio', group: 9, period: 6, preguntable: true },
+    { atomic: 78, symbol: 'Pt', name: 'Platino', group: 10, period: 6, preguntable: true },
+    { atomic: 79, symbol: 'Au', name: 'Oro', group: 11, period: 6, preguntable: true },
+    { atomic: 80, symbol: 'Hg', name: 'Mercurio', group: 12, period: 6, preguntable: true },
+    { atomic: 81, symbol: 'Tl', name: 'Talio', group: 13, period: 6, preguntable: true },
+    { atomic: 82, symbol: 'Pb', name: 'Plomo', group: 14, period: 6, preguntable: true },
+    { atomic: 83, symbol: 'Bi', name: 'Bismuto', group: 15, period: 6, preguntable: true },
+    { atomic: 84, symbol: 'Po', name: 'Polonio', group: 16, period: 6, preguntable: true },
+    { atomic: 85, symbol: 'At', name: 'Astato', group: 17, period: 6, preguntable: true },
+    { atomic: 86, symbol: 'Rn', name: 'Radón', group: 18, period: 6, preguntable: true },
+    
+    // Periodo 7
+    { atomic: 87, symbol: 'Fr', name: 'Francio', group: 1, period: 7, preguntable: true },
+    { atomic: 88, symbol: 'Ra', name: 'Radio', group: 2, period: 7, preguntable: true },
+    { atomic: 89, symbol: 'Ac', name: 'Actinio', group: 3, period: 7, preguntable: true }, // Referencia Actínidos
+    { atomic: 104, symbol: 'Rf', name: 'Rutherfordio', group: 4, period: 7, preguntable: true },
+    { atomic: 105, symbol: 'Db', name: 'Dubnio', group: 5, period: 7, preguntable: true },
+    { atomic: 106, symbol: 'Sg', name: 'Seaborgio', group: 6, period: 7, preguntable: true },
+    { atomic: 107, symbol: 'Bh', name: 'Bohrio', group: 7, period: 7, preguntable: true },
+    { atomic: 108, symbol: 'Hs', name: 'Hassio', group: 8, period: 7, preguntable: true },
+    { atomic: 109, symbol: 'Mt', name: 'Meitnerio', group: 9, period: 7, preguntable: true },
+    { atomic: 110, symbol: 'Ds', name: 'Darmstadtio', group: 10, period: 7, preguntable: true },
+    { atomic: 111, symbol: 'Rg', name: 'Roentgenio', group: 11, period: 7, preguntable: true },
+    { atomic: 112, symbol: 'Cn', name: 'Copernicio', group: 12, period: 7, preguntable: true },
+    { atomic: 113, symbol: 'Nh', name: 'Nihonio', group: 13, period: 7, preguntable: true },
+    { atomic: 114, symbol: 'Fl', name: 'Flerovio', group: 14, period: 7, preguntable: true },
+    { atomic: 115, symbol: 'Mc', name: 'Moscovio', group: 15, period: 7, preguntable: true },
+    { atomic: 116, symbol: 'Lv', name: 'Livermorio', group: 16, period: 7, preguntable: true },
+    { atomic: 117, symbol: 'Ts', name: 'Teneso', group: 17, period: 7, preguntable: true },
+    { atomic: 118, symbol: 'Og', name: 'Oganesón', group: 18, period: 7, preguntable: true },
+    
+    // LANTÁNIDOS (Colocados en un "Periodo 8" ficticio para el Grid)
+    { atomic: 58, symbol: 'Ce', name: 'Cerio', group: 4, period: 8, preguntable: false },
+    { atomic: 59, symbol: 'Pr', name: 'Praseodimio', group: 5, period: 8, preguntable: false },
+    { atomic: 60, symbol: 'Nd', name: 'Neodimio', group: 6, period: 8, preguntable: false },
+    { atomic: 61, symbol: 'Pm', name: 'Prometio', group: 7, period: 8, preguntable: false },
+    { atomic: 62, symbol: 'Sm', name: 'Samario', group: 8, period: 8, preguntable: false },
+    { atomic: 63, symbol: 'Eu', name: 'Europio', group: 9, period: 8, preguntable: false },
+    { atomic: 64, symbol: 'Gd', name: 'Gadolinio', group: 10, period: 8, preguntable: false },
+    { atomic: 65, symbol: 'Tb', name: 'Terbio', group: 11, period: 8, preguntable: false },
+    { atomic: 66, symbol: 'Dy', name: 'Disprosio', group: 12, period: 8, preguntable: false },
+    { atomic: 67, symbol: 'Ho', name: 'Holmio', group: 13, period: 8, preguntable: false },
+    { atomic: 68, symbol: 'Er', name: 'Erbio', group: 14, period: 8, preguntable: false },
+    { atomic: 69, symbol: 'Tm', name: 'Tulio', group: 15, period: 8, preguntable: false },
+    { atomic: 70, symbol: 'Yb', name: 'Iterbio', group: 16, period: 8, preguntable: false },
+    { atomic: 71, symbol: 'Lu', name: 'Lutecio', group: 17, period: 8, preguntable: false },
+    
+    // ACTÍNIDOS (Colocados en un "Periodo 9" ficticio para el Grid)
+    { atomic: 90, symbol: 'Th', name: 'Torio', group: 4, period: 9, preguntable: false },
+    { atomic: 91, symbol: 'Pa', name: 'Protactinio', group: 5, period: 9, preguntable: false },
+    { atomic: 92, symbol: 'U', name: 'Uranio', group: 6, period: 9, preguntable: false },
+    { atomic: 93, symbol: 'Np', name: 'Neptunio', group: 7, period: 9, preguntable: false },
+    { atomic: 94, symbol: 'Pu', name: 'Plutonio', group: 8, period: 9, preguntable: false },
+    { atomic: 95, symbol: 'Am', name: 'Americio', group: 9, period: 9, preguntable: false },
+    { atomic: 96, symbol: 'Cm', name: 'Curio', group: 10, period: 9, preguntable: false },
+    { atomic: 97, symbol: 'Bk', name: 'Berkelio', group: 11, period: 9, preguntable: false },
+    { atomic: 98, symbol: 'Cf', name: 'Californio', group: 12, period: 9, preguntable: false },
+    { atomic: 99, symbol: 'Es', name: 'Einstenio', group: 13, period: 9, preguntable: false },
+    { atomic: 100, symbol: 'Fm', name: 'Fermio', group: 14, period: 9, preguntable: false },
+    { atomic: 101, symbol: 'Md', name: 'Mendelevio', group: 15, period: 9, preguntable: false },
+    { atomic: 102, symbol: 'No', name: 'Nobelio', group: 16, period: 9, preguntable: false },
+    { atomic: 103, symbol: 'Lr', name: 'Lawrencio', group: 17, period: 9, preguntable: false },
+
+// Ejemplo de cómo añadir las imágenes en config.js
+    { 
+    atomic: 26, 
+    symbol: 'Fe', 
+    name: 'Hierro', 
+    group: 8, 
+    period: 4, 
+    preguntable: true,
+    imgAspecto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Iron_electrolytic_and_1cm3_cube.jpg/250px-Iron_electrolytic_and_1cm3_cube.jpg',
+    imgUso: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Eiffel_Tower_from_the_Trocad%C3%A9ro_2015.jpg/250px-Eiffel_Tower_from_the_Trocad%C3%A9ro_2015.jpg'
+    },
+];

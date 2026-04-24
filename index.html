@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta Química Pro - 2º ESO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-juego">
+    <header>
+        <h1>🧪 Química: <span class="glow-text">La Ruleta Periódica</span></h1>
+        <div class="controls">
+            <div class="control-group">
+                <label for="input-tiempo">Tiempo: </label>
+                <input type="number" id="input-tiempo" value="10" min="1" max="60">
+            </div>
+            
+            <div class="mode-selector">
+                <label>
+                    <input type="radio" name="app-modo" value="juego" checked>
+                    <span class="mode-btn">🎮 Jugar</span>
+                </label>
+                <label>
+                    <input type="radio" name="app-modo" value="vista">
+                    <span class="mode-btn">👁️ Ver</span>
+                </label>
+                <label>
+                    <input type="radio" name="app-modo" value="config">
+                    <span class="mode-btn">⚙️ Config</span>
+                </label>
+            </div>
+
+            <button id="btn-spin">¡Girar Ruleta!</button>
+        </div>
+    </header>
+
+    <main id="periodic-table" class="periodic-table"></main>
+
+    <div id="zoom-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="question-type">¿?</h2>
+            
+            <div class="zoom-layout">
+                <div class="image-box">
+                    <span>Aspecto Real</span>
+                    <img id="img-aspecto" src="" alt="Aspecto">
+                </div>
+
+                <div class="big-element-box">
+                    <span id="big-atomic"></span>
+                    <div id="big-symbol"></div>
+                    <div id="big-name"></div>
+                </div>
+
+                <div class="image-box">
+                    <span>Ejemplo de uso</span>
+                    <img id="img-uso" src="" alt="Uso">
+                </div>
+            </div>
+
+            <div id="timer-display" class="timer">Tiempo: <span id="time-left"></span>s</div>
+            <button id="btn-reveal">Ver Respuesta</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
